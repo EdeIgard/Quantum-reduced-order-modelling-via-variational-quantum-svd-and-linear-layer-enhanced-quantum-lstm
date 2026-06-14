@@ -1,0 +1,34 @@
+VQSVD:
+  data_dir: data/vdata_C1D1.npy
+  output_dir: outputs
+  module_type: C1D1
+  stable_time: 20
+  s_num: 2
+  depth: 4
+  epochs: 30
+  lr: 0.1
+  weight_vec_type: normal
+  device: cpu
+  backend: default.qubit
+  n_qubits:
+LQLSTM:
+  data_dir: outputs/time_series_C1D1S2.npy
+  parameter_dir: outputs
+  module_type: C1D1S2
+  input_dim: 2
+  seq_length: 4
+  hidden_dim: 6
+  n_qubits: 6
+  depth: 1
+  dropout: 0.0
+  lr: 0.001
+  accelerator: cpu
+  backend: default.qubit
+  batch_size: 1
+  train_ratio: 0.6
+  val_ratio: 0.2
+  batch_first: false
+train:
+  stage: lqlstm
+  epochs: 30
+  patience: 5
